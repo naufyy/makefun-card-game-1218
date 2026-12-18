@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Duel — a card duel by lantern light</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage" aria-label="Lantern Duel card game">
+  <div id="sky"></div>
+  <div id="lanterns" aria-hidden="true"></div>
+
+  <header id="enemy-bar">
+    <div class="fighter" id="enemy-card">
+      <div class="portrait enemy-portrait" aria-hidden="true"><span class="mask-eye left"></span><span class="mask-eye right"></span><span class="mask-mouth"></span></div>
+      <div class="fighter-info">
+        <div class="fighter-name">WARDEN OF EMBERS <span class="fighter-tag">opponent</span></div>
+        <div class="hp-row"><span class="hp-label">LIFE</span><div class="hp-track"><div id="enemy-hp-fill" class="hp-fill enemy-fill"></div></div><strong id="enemy-hp-text">30 / 30</strong><span id="enemy-shield" class="shield-badge">🛡 0</span><span id="enemy-burn" class="burn-badge"></span></div>
+      </div>
+    </div>
+    <div id="intent" title="The warden's next move, shown before it happens">
+      <div class="intent-label">⚠ WARDEN'S NEXT MOVE</div>
+      <div id="intent-text">Attack 7</div>
+      <div id="intent-hint">plan your guard around it</div>
+    </div>
+    <div id="enemy-hand" aria-label="Opponent hand"></div>
+  </header>
+
+  <section id="table">
+    <div id="deck-pile" class="pile"><div class="pile-card back-design"><span>✦</span></div><div id="deck-count" class="pile-count">DECK 18</div></div>
+    <div id="center-zone">
+      <div id="turn-banner">YOUR TURN</div>
+      <div id="played-row"></div>
+      <div id="combo-meter"><span id="combo-text">Combo: play 2 cards of one suit for +2</span><span id="combo-pips"></span></div>
+      <div id="log-line">Spend lantern light, chain one suit, and read the warden's intent.</div>
+    </div>
+    <div id="discard-pile" class="pile"><div class="pile-card discard-design"><span>♻</span></div><div id="discard-count" class="pile-count">DISCARD 0</div></div>
+  </section>
+
+  <footer id="player-zone">
+    <div id="player-bar">
+      <div class="fighter" id="player-card">
+        <div class="portrait player-portrait" aria-hidden="true"><span class="lantern-core"></span></div>
+        <div class="fighter-info">
+          <div class="fighter-name">YOU <span class="fighter-tag">lantern keeper</span></div>
+          <div class="hp-row"><span class="hp-label">LIFE</span><div class="hp-track"><div id="player-hp-fill" class="hp-fill player-fill"></div></div><strong id="player-hp-text">30 / 30</strong><span id="player-shield" class="shield-badge">🛡 0</span></div>
+        </div>
+      </div>
+      <div id="energy-box">
+        <div class="energy-label">LANTERN LIGHT</div>
+        <div id="energy-orbs"></div>
+        <div id="energy-text">3 / 3</div>
+      </div>
+      <button id="end-turn" type="button">END TURN ⏎<span>Space</span></button>
+    </div>
+    <div id="hand" aria-label="Your hand"></div>
+    <div id="controls-hint">Click a card to play it · Keys 1–7 select · Enter plays · Space ends turn · R restarts</div>
+  </footer>
+
+  <section id="overlay" class="hidden"></section>
+  <div id="floaters" aria-hidden="true"></div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
